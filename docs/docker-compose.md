@@ -44,20 +44,6 @@ Follow a single service, such as the frontend:
 docker compose logs -f frontend
 ```
 
-## Optional load generator
-
-The load generator is behind the `loadgen` profile and does not run by default:
-
-```sh
-docker compose --profile loadgen up --build
-```
-
-By default it targets `frontend:8080` with `USERS=10` and `RATE=1`. Override these values from the command line if needed:
-
-```sh
-USERS=50 RATE=5 docker compose --profile loadgen up --build
-```
-
 ## Platform support
 
 Docker Compose builds for your local platform by default. On Intel/AMD machines this is typically `linux/amd64`; on Apple Silicon and ARM Linux this is typically `linux/arm64`.

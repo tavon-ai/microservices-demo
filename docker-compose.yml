@@ -89,28 +89,6 @@ services:
       - currencyservice
       - cartservice
 
-  recommendationservice:
-    build:
-      context: ./src/recommendationservice
-      dockerfile: Dockerfile
-    environment:
-      PORT: "8080"
-      PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550
-      DISABLE_PROFILER: "1"
-    expose:
-      - "8080"
-    depends_on:
-      - productcatalogservice
-
-  adservice:
-    build:
-      context: ./src/adservice
-      dockerfile: Dockerfile
-    environment:
-      PORT: "9555"
-    expose:
-      - "9555"
-
   frontend:
     build:
       context: ./src/frontend
@@ -120,11 +98,8 @@ services:
       PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550
       CURRENCY_SERVICE_ADDR: currencyservice:7000
       CART_SERVICE_ADDR: cartservice:7070
-      RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080
       SHIPPING_SERVICE_ADDR: shippingservice:50051
       CHECKOUT_SERVICE_ADDR: checkoutservice:5050
-      AD_SERVICE_ADDR: adservice:9555
-      SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80
       ENABLE_PROFILER: "0"
     ports:
       - "8080:8080"
@@ -132,23 +107,8 @@ services:
       - productcatalogservice
       - currencyservice
       - cartservice
-      - recommendationservice
       - shippingservice
       - checkoutservice
-      - adservice
-
-  loadgenerator:
-    profiles:
-      - loadgen
-    build:
-      context: ./src/loadgenerator
-      dockerfile: Dockerfile
-    environment:
-      FRONTEND_ADDR: frontend:8080
-      USERS: "10"
-      RATE: "1"
-    depends_on:
-      - frontend
 
 volumes:
   redis-cart-data:
