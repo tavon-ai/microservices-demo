@@ -42,6 +42,18 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [![Screenshot of store homepage](/docs/img/online-boutique-frontend-1.png)](/docs/img/online-boutique-frontend-1.png) | [![Screenshot of checkout screen](/docs/img/online-boutique-frontend-2.png)](/docs/img/online-boutique-frontend-2.png) |
 
+## Quickstart (Docker Compose)
+
+For a local-only deployment without Kubernetes, use Docker Compose:
+
+```sh
+docker compose up --build
+```
+
+Then open [http://localhost:8080](http://localhost:8080).
+
+See the [Docker Compose guide](/docs/docker-compose.md) for teardown, logs, load generation, platform notes, and limitations.
+
 ## Quickstart (GKE)
 
 1. Ensure you have the following requirements:
@@ -128,6 +140,7 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 
 ## Additional deployment options
 
+- **Docker Compose**: [See these instructions](/docs/docker-compose.md) to run the core demo locally without Kubernetes.
 - **Terraform**: [See these instructions](/terraform) to learn how to deploy Online Boutique using [Terraform](https://www.terraform.io/intro).
 - **Istio / Cloud Service Mesh**: [See these instructions](/kustomize/components/service-mesh-istio/README.md) to deploy Online Boutique alongside an Istio-backed service mesh.
 - **Non-GKE clusters (Minikube, Kind, etc)**: See the [Development guide](/docs/development-guide.md) to learn how you can deploy Online Boutique on non-GKE clusters.
@@ -137,6 +150,7 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 ## Documentation
 
 - [Development](/docs/development-guide.md) to learn how to run and develop this app locally.
+- [Docker Compose](/docs/docker-compose.md) to run the core demo locally without Kubernetes.
 
 ## Demos featuring Online Boutique
 
