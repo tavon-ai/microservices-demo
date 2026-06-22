@@ -78,7 +78,6 @@ Once the release notes are published, you should then replace the version of the
 
    ```sh
    kubectl delete service frontend-external
-   kubectl delete deployment loadgenerator
    ```
 
 3. Make sure [cymbal-shops.retail.cymbal.dev](https://cymbal-shops.retail.cymbal.dev) works.
